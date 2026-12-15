@@ -29,11 +29,12 @@ jobs:
         include:
         - language: actions
           build-mode: none
-        # Sherlock's Go code lives in four separate modules (sherlock, go-shared,
-        # sherlock-webhook-proxy, sherlock-go-client) with no root go.mod, so
-        # autobuild can't know what to build. Extract from source instead.
+        # Go doesn't support build-mode none, and autobuild can't handle this repo:
+        # its Go code lives in four separate modules (sherlock, go-shared,
+        # sherlock-webhook-proxy, sherlock-go-client) with no root go.mod. So we
+        # build each module explicitly in the "Build Go modules" step below.
         - language: go
-          build-mode: none
+          build-mode: manual
         # Only sherlock/html/close.js is hand-written; the rest is generated or
         # vendored and excluded in .github/codeql/codeql-config.yml.
         - language: javascript-typescript
@@ -45,6 +46,12 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@v6
 
+    - name: Set up Go
+      if: matrix.language == 'go'
+      uses: actions/setup-go@v6
+      with:
+        go-version-file: sherlock/go.mod
+
     # Initializes the CodeQL tools for scanning.
     - name: Initialize CodeQL
       uses: github/codeql-action/init@v4
@@ -52,6 +59,16 @@ jobs:
         languages: ${{ matrix.language }}
         build-mode: ${{ matrix.build-mode }}
         config-file: ./.github/codeql/codeql-config.yml
+
+    # CodeQL traces these builds to extract Go. Each module is built on its own
+    # because there is no root go.mod.
+    - name: Build Go modules
+      if: matrix.build-mode == 'manual'
+      shell: bash
+      run: |
+        for dir in go-shared sherlock sherlock-go-client sherlock-webhook-proxy; do
+          (cd "$dir" && go build ./...)
+        done
 
     - name: Perform CodeQL Analysis
       uses: github/codeql-action/analyze@v4
