@@ -15,7 +15,7 @@
 """  # noqa: E501
 
 
-__version__ = "v1.6.78"
+__version__ = "v1.6.79"
 
 # Define package exports
 __all__ = [
@@ -48,6 +48,13 @@ __all__ = [
     "ApiKeyError",
     "ApiAttributeError",
     "ApiException",
+    "BadRequestException",
+    "NotFoundException",
+    "UnauthorizedException",
+    "ForbiddenException",
+    "ServiceException",
+    "ConflictException",
+    "UnprocessableEntityException",
     "ErrorsErrorResponse",
     "MiscConnectionCheckResponse",
     "MiscStatusResponse",
@@ -150,6 +157,13 @@ from sherlock_python_client.exceptions import ApiValueError as ApiValueError
 from sherlock_python_client.exceptions import ApiKeyError as ApiKeyError
 from sherlock_python_client.exceptions import ApiAttributeError as ApiAttributeError
 from sherlock_python_client.exceptions import ApiException as ApiException
+from sherlock_python_client.exceptions import BadRequestException as BadRequestException
+from sherlock_python_client.exceptions import NotFoundException as NotFoundException
+from sherlock_python_client.exceptions import UnauthorizedException as UnauthorizedException
+from sherlock_python_client.exceptions import ForbiddenException as ForbiddenException
+from sherlock_python_client.exceptions import ServiceException as ServiceException
+from sherlock_python_client.exceptions import ConflictException as ConflictException
+from sherlock_python_client.exceptions import UnprocessableEntityException as UnprocessableEntityException
 
 # import models into sdk package
 from sherlock_python_client.models.errors_error_response import ErrorsErrorResponse as ErrorsErrorResponse
