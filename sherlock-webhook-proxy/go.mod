@@ -3,7 +3,7 @@ module github.com/broadinstitute/sherlock/sherlock-webhook-proxy
 go 1.26.0
 
 require (
-	github.com/GoogleCloudPlatform/functions-framework-go v1.9.2
+	github.com/GoogleCloudPlatform/functions-framework-go v1.9.3
 	github.com/broadinstitute/sherlock/go-shared v0.0.0
 	github.com/broadinstitute/sherlock/sherlock-go-client v0.0.0
 	github.com/go-openapi/runtime v0.34.1
