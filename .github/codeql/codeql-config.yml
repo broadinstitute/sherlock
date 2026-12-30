@@ -1,0 +1,18 @@
+# CodeQL configuration for Sherlock. Referenced by .github/workflows/codeql.yml.
+#
+# Everything excluded below is generated or vendored code that isn't authored in
+# this repo, so findings in it aren't actionable here and would only add noise.
+name: "Sherlock CodeQL config"
+
+queries:
+  - uses: security-extended
+
+paths-ignore:
+  # Generated OpenAPI clients (regenerate from the Sherlock API spec, don't hand-edit)
+  - sherlock-go-client
+  - sherlock-python-client
+  - sherlock-typescript-client
+  # Vendored third-party Swagger UI bundle
+  - sherlock/swaggerui
+  # Generated mockery mocks
+  - "**/*_mocks/**"
